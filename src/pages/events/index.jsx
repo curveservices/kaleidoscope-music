@@ -54,7 +54,7 @@ const Events = () => {
           h1c="Groups"
           p="From our termly concerts to community performances, Find out what's coming up at Kaleidoscope Music."
           button1Text="Join Us"
-          button1Link="/contact-us/#join-us"
+          button1Link="/contact-us"
           button2Text="Our Groups"
           button2Link="/groups"
         />

@@ -89,8 +89,8 @@ const Contact = () => {
           h1c="Touch."
           p="We'd love to hear from you. Whether you have a question, want to find out more about Kaleidoscope, or are ready to join, we're here to help."
           p1="If you're returning to an instrument after years away or looking for a new challenge, there's a place for you at Kaleidoscope."
-          button1Text="Join Us"
-          button1Link="#join-us"
+          button1Text="About Us"
+          button1Link="/about-us"
           button2Text="Find your group"
           button2Link="/groups"
         />
