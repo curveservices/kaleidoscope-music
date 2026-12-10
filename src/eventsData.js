@@ -22,7 +22,7 @@ export const events = [
       "We end our autumn term with a Christmassy concert, and of course Xmas jumpers and hats are a must! Lots of Xmas favourites will be performed.",
   },
   {
-    id: "wcarol service",
+    id: "carol service",
     type: "Christmas Carols",
     day: "MON",
     month: "DEC",
@@ -44,7 +44,7 @@ export const events = [
     day: "MON",
     month: "MAR",
     date: 22,
-    dateISO: "2027-22-03",
+    dateISO: "2027-03-22",
     img: e3,
     title: "End of Spring Concert",
     timeIcon: faClock,
@@ -56,7 +56,7 @@ export const events = [
       "As we come to the end of our Spring term, we are looking forward to our end of term concert. The concert starts at 7:15 please come along to hear our various groups.",
   },
   {
-    id: 6,
+    id: "summer-festival",
     month: "JUL",
     type: "Festival",
     day: "SAT",
@@ -76,6 +76,7 @@ export const events = [
     id: 4,
     month: "JUL",
     type: "Concert",
+    day: "MON",
     date: 5,
     dateISO: "2027-07-05",
     img: e4,
@@ -89,3 +90,19 @@ export const events = [
       "Celebrate with us for the end of term summer concert.  Come along to listen to some lovely music on a summers evening. Everyone welcome. ",
   },
 ];
+// Return upcoming events, automatically excluding past dates
+
+export const getUpcomingEvents = () => {
+  const today = new Date();
+
+  // Format today's date as YYYY-MM-DD
+  const todayISO = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0"),
+  ].join("-");
+
+  return events
+    .filter((event) => event.dateISO && event.dateISO >= todayISO)
+    .sort((a, b) => a.dateISO.localeCompare(b.dateISO));
+};

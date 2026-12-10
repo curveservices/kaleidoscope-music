@@ -1,6 +1,6 @@
 import SmallHero from "../../components/heroSmall";
 import hero from "../../assets/images/people.webp";
-import { events } from "../../eventsData";
+import { getUpcomingEvents } from "../../eventsData";
 import MainEventCard from "../../components/eventCardMain";
 import Helmet from "../../components/helmet";
 import useScrollState from "../../components/scrollState";
@@ -8,6 +8,7 @@ import "./index.scss";
 import CTA from "../../components/cta";
 
 const Events = () => {
+  const events = getUpcomingEvents();
   const FadeInSection = ({ children }) => {
     useScrollState();
     return <div className="fade-in-on-scroll">{children}</div>;

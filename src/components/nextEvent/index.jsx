@@ -9,29 +9,19 @@ import {
   faArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
 
-import { events } from "../../eventsData"; // Adjust this path to your events data
+import { getUpcomingEvents } from "../../eventsData";
 import "./index.scss";
 
 const NextEvent = () => {
   const [isExpanded, setIsExpanded] = useState(false);
 
-  // Get today's date in local time as YYYY-MM-DD
-  const today = new Date();
-  const todayISO = [
-    today.getFullYear(),
-    String(today.getMonth() + 1).padStart(2, "0"),
-    String(today.getDate()).padStart(2, "0"),
-  ].join("-");
-
-  // Find the next upcoming event
-  const nextEvent = events
-    .filter((event) => event.dateISO && event.dateISO >= todayISO)
-    .sort((a, b) => a.dateISO.localeCompare(b.dateISO))[0];
+  // Get the next upcoming event
+  const nextEvent = getUpcomingEvents()[0];
 
   // Don't display anything if there are no upcoming events
   if (!nextEvent) return null;
 
-  // Parse the ISO date using local time to avoid timezone issues
+  // Format the event date
   const [year, month, day] = nextEvent.dateISO.split("-").map(Number);
   const eventDate = new Date(year, month - 1, day);
 

@@ -1,6 +1,4 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import "./index.scss";
-import { Link } from "react-router-dom";
 
 const MainEventCard = ({
   day,
